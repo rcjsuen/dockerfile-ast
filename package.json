@@ -15,7 +15,7 @@
   "version": "0.7.1",
   "author": "Remy Suen",
   "license": "MIT",
-  "bugs": "https://github.com/rcjsuen/dockerfile-ast/",
+  "bugs": "https://github.com/rcjsuen/dockerfile-ast/issues",
   "repository": {
     "type": "git",
     "url": "https://github.com/rcjsuen/dockerfile-ast.git"
