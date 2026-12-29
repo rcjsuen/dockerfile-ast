@@ -75,4 +75,21 @@ describe("JSONArgument", () => {
         assertArgument(strings[0], "\"abcdef\"", 0, 8, 1, 4);
         assertJSONArgument(strings[0], "abcdef", 0, 9, 1, 3);
     });
+
+    it("keeps spaces and tabs inside quoted JSON arguments", () => {
+        let dockerfile = DockerfileParser.parse('CMD ["sh", "-c", "echo hello world"]');
+        let instruction = dockerfile.getInstructions()[0] as JSONInstruction;
+        let strings = instruction.getJSONStrings();
+        assert.equal(strings.length, 3);
+        assert.equal(strings[2].getValue(), '"echo hello world"');
+        assert.equal(strings[2].getJSONValue(), "echo hello world");
+
+        dockerfile = DockerfileParser.parse('ENTRYPOINT ["/bin/my app", "a	b", "a  b"]');
+        instruction = dockerfile.getInstructions()[0] as JSONInstruction;
+        strings = instruction.getJSONStrings();
+        assert.equal(strings.length, 3);
+        assert.equal(strings[0].getJSONValue(), "/bin/my app");
+        assert.equal(strings[1].getJSONValue(), "a	b");
+        assert.equal(strings[2].getJSONValue(), "a  b");
+    });
 });

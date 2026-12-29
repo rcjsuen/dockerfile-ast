@@ -104,6 +104,9 @@ export class JSONInstruction extends ModifiableInstruction {
                     break;
                 case ' ':
                 case '\t':
+                    if (quoted) {
+                        escapedArg = escapedArg + char;
+                    }
                     break;
                 case '\\':
                     if (quoted) {
